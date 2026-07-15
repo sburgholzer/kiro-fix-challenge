@@ -16,7 +16,7 @@ def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
     SessionLocal, engine = create_session_factory(database_url)
     init_database(engine)
 
-    app = FastAPI(title="BFL-0009 Broken")
+    app = FastAPI(title="BFL-0009")
     app.state.SessionLocal = SessionLocal
     app.state.engine = engine
 

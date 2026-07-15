@@ -7,7 +7,7 @@ from schemas import OrderListResponse, OrderResponse
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="BFL-0008 Broken")
+    app = FastAPI(title="BFL-0008")
 
     @app.get("/orders", response_model=OrderListResponse)
     def get_orders(

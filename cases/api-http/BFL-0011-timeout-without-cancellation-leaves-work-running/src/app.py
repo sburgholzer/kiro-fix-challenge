@@ -6,7 +6,7 @@ from schemas import ExportResponse
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="BFL-0011 Broken")
+    app = FastAPI(title="BFL-0011")
     app.state.exports = {100: ExportJob(id=100)}
 
     @app.post("/exports/{export_id}/run", response_model=ExportResponse)

@@ -7,7 +7,7 @@ from schemas import OperationResponse
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="BFL-0007 Broken")
+    app = FastAPI(title="BFL-0007")
 
     @app.get("/slow-operation", response_model=OperationResponse)
     async def slow_operation() -> OperationResponse:

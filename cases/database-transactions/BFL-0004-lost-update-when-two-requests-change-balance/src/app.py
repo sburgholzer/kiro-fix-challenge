@@ -9,14 +9,14 @@ from repository import withdraw
 from schemas import AccountResponse, WithdrawRequest
 
 
-DEFAULT_DATABASE_URL = "sqlite:///./bfl_0004_broken.db"
+DEFAULT_DATABASE_URL = "sqlite:///./bfl_0004.db"
 
 
 def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
     SessionLocal, engine = create_session_factory(database_url)
     init_database(engine)
 
-    app = FastAPI(title="BFL-0004 Broken")
+    app = FastAPI(title="BFL-0004")
     app.state.SessionLocal = SessionLocal
     app.state.engine = engine
 

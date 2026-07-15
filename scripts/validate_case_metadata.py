@@ -26,9 +26,8 @@ REQUIRED_FIELDS = {
 
 VALID_STATUSES = {"released", "draft", "archived"}
 
-RELEASED_REQUIRED_DIRS = ["broken", "fixed", "tests"]
+RELEASED_REQUIRED_DIRS = ["src", "tests"]
 RELEASED_REQUIRED_FILES = [
-    "tests/test_broken.py",
     "tests/test_behavior.py",
 ]
 

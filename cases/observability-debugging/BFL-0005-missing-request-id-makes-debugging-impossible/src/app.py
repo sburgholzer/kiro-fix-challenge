@@ -7,11 +7,11 @@ from repository import create_payment_attempt
 from schemas import PaymentResponse
 
 
-logger = logging.getLogger("bfl_0005.broken")
+logger = logging.getLogger("bfl_0005")
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="BFL-0005 Broken")
+    app = FastAPI(title="BFL-0005")
 
     @app.post(
         "/orders/{order_id}/pay",

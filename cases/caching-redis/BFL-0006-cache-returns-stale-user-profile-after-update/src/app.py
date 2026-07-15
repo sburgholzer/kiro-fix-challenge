@@ -21,7 +21,7 @@ def get_current_user_id(x_user_id: str | None = Header(default=None, alias="X-Us
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="BFL-0006 Broken")
+    app = FastAPI(title="BFL-0006")
 
     @app.get("/profile", response_model=ProfileResponse)
     def read_profile(

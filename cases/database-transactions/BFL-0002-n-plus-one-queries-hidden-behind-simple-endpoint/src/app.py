@@ -9,14 +9,14 @@ from repository import get_orders_for_user, get_users
 from schemas import OrderResponse, UserWithOrdersResponse
 
 
-DEFAULT_DATABASE_URL = "sqlite:///./bfl_0002_broken.db"
+DEFAULT_DATABASE_URL = "sqlite:///./bfl_0002.db"
 
 
 def create_app(database_url: str = DEFAULT_DATABASE_URL) -> FastAPI:
     SessionLocal, engine = create_session_factory(database_url)
     init_database(engine)
 
-    app = FastAPI(title="BFL-0002 Broken")
+    app = FastAPI(title="BFL-0002")
     app.state.SessionLocal = SessionLocal
     app.state.engine = engine
 
