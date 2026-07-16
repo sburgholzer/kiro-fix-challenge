@@ -6,6 +6,12 @@ from schemas import OrderCreate
 
 
 def create_order(session: Session, payload: OrderCreate, idempotency_key: str) -> Order:
+    existing = session.execute(
+        select(Order).where(Order.idempotency_key == idempotency_key)
+    ).scalar_one_or_none()
+    if existing:
+        return existing
+
     order = Order(
         user_id=payload.user_id,
         item_name=payload.item_name,

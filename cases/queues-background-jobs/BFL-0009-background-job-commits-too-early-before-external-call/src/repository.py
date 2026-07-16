@@ -26,11 +26,9 @@ def confirm_order(
     if order is None:
         return None
 
-    order.status = "confirmed"
-    session.commit()
-
     send_confirmation_notification(fail=fail_notification)
 
+    order.status = "confirmed"
     order.confirmation_sent = True
     session.commit()
     session.refresh(order)

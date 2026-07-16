@@ -15,9 +15,9 @@ def insert_order(session: Session, order_id: int) -> None:
     session.commit()
 
 
-def list_orders(session: Session, limit: int, offset: int) -> list[Order]:
-    return list(
-        session.execute(
-            select(Order).order_by(Order.id.desc()).limit(limit).offset(offset)
-        ).scalars()
-    )
+def list_orders(session: Session, limit: int, cursor: int | None = None) -> list[Order]:
+    stmt = select(Order)
+    if cursor is not None:
+        stmt = stmt.where(Order.id < cursor)
+    stmt = stmt.order_by(Order.id.desc()).limit(limit)
+    return list(session.execute(stmt).scalars())

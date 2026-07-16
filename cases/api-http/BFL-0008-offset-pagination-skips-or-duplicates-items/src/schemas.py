@@ -8,3 +8,4 @@ class OrderResponse(BaseModel):
 
 class OrderListResponse(BaseModel):
     items: list[OrderResponse]
+    next_cursor: int | None = None

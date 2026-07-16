@@ -12,12 +12,14 @@ def create_app() -> FastAPI:
     @app.get("/orders", response_model=OrderListResponse)
     def get_orders(
         limit: int = Query(default=2, ge=1, le=50),
-        offset: int = Query(default=0, ge=0),
+        cursor: int | None = Query(default=None),
         session: Session = Depends(get_session),
     ) -> OrderListResponse:
-        orders = list_orders(session, limit=limit, offset=offset)
+        orders = list_orders(session, limit=limit, cursor=cursor)
+        next_cursor = orders[-1].id if orders else None
         return OrderListResponse(
-            items=[OrderResponse(id=order.id, item_name=order.item_name) for order in orders]
+            items=[OrderResponse(id=order.id, item_name=order.item_name) for order in orders],
+            next_cursor=next_cursor,
         )
 
     return app
