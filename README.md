@@ -8,6 +8,24 @@ This repo contains 11 backend challenge cases — each with intentionally buggy 
 
 These cases were chosen because they require meaningful investigation across multiple files and non-trivial fixes — not one-line typo corrections.
 
+## Demo
+
+[![Watch the demo](https://img.youtube.com/vi/GiLDW1cpBFU/maxresdefault.jpg)](https://youtu.be/GiLDW1cpBFU)
+
+## What Kiro Did
+
+This repository contains four backend bugs that represent common production pitfalls. Kiro diagnosed each by running the failing test suites, reading the source, and applying targeted fixes.
+
+**Duplicate orders on retry (BFL-0003):** The `/orders` endpoint accepted an `Idempotency-Key` header but never checked if an order with that key already existed. Every retry created a new row. Kiro added a lookup-before-insert query to short-circuit on duplicates — the standard idempotency pattern.
+
+**Untrackable logs (BFL-0005):** Error logs were plain strings with no request correlation. Kiro added middleware to propagate (or generate) an `X-Request-ID` header and switched to structured JSON logging with `request_id`, `event`, `user_id`, and `order_id` fields in every log record.
+
+**Pagination drift (BFL-0008):** Offset-based pagination broke when new rows were inserted between page requests, causing duplicates. Kiro replaced the offset approach with cursor-based pagination using `WHERE id < cursor`, making page boundaries immune to concurrent inserts.
+
+**Premature commit (BFL-0009):** A background job committed "confirmed" status to the database before calling an external notification service. If the notification failed, the order was stuck in a ghost state. Kiro reordered operations so the external call happens first — only committing on success.
+
+In each case, Kiro's workflow was the same: run tests to surface the symptom, trace the code path to the root cause, apply the minimal correct fix, and verify all tests pass.
+
 ## Submission Cases (Fixed by Kiro)
 
 | Case | Bug | Category | Complexity |
@@ -42,8 +60,6 @@ make test CASE=BFL-0003 && make test CASE=BFL-0005 && make test CASE=BFL-0008 &&
 ```
 
 Requires Docker Desktop.
-
-## What Kiro Did
 
 ### BFL-0003 — Idempotency Key Ignored on Order Creation
 
